@@ -189,8 +189,8 @@ header{
 .brand-link{ display: flex; align-items: center; }
 /* The logo file carries its own clear space. 160px is the minimum width; never go below it. */
 .brand-logo{ display: block; width: 160px; height: 80px; }
-nav{ order: 1; }
-nav ul{
+header nav{ order: 1; }
+header nav ul{
   list-style: none;
   display: flex;
   gap: 26px;
@@ -307,7 +307,7 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
   .nav-toggle-label{ display: flex; order: 2; }
   .nav-actions{ display: none; }
   .nav-mobile-only{ display: block; }
-  nav{
+  header nav{
     position: absolute;
     top: 100%;
     left: 0;
@@ -320,9 +320,9 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
     transition: max-height 0.25s ease, visibility 0s linear 0.25s;
   }
   .nav-toggle:checked ~ nav{ max-height: 640px; visibility: visible; transition-delay: 0s; }
-  nav ul{ flex-direction: column; gap: 0; padding: 4px var(--gutter) 12px; }
-  nav ul li{ border-bottom: 1px solid var(--baseline); }
-  nav ul li:last-child{ border-bottom: none; }
+  header nav ul{ flex-direction: column; gap: 0; padding: 4px var(--gutter) 12px; }
+  header nav ul li{ border-bottom: 1px solid var(--baseline); }
+  header nav ul li:last-child{ border-bottom: none; }
   header nav ul li a{ display: block; padding: 16px 4px; font-size: 0.95rem; }
 }
 
@@ -851,6 +851,40 @@ footer{ padding: 72px 0 40px; }
 .page-head h1 span{ color: var(--accent); }
 .page-head .hero-tag{ margin: 0; }
 .page-head .hero-actions, .page-head .door-grid{ margin-top: 32px; }
+
+/* ---------- BREADCRUMBS (every public page but home) ---------- */
+.breadcrumbs{ padding-top: 24px; }
+.breadcrumbs ol{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+.breadcrumbs li{ display: inline-flex; align-items: center; gap: 10px; }
+.breadcrumbs li + li::before{ content: "/"; color: var(--ink-soft); }
+.breadcrumbs a{
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.breadcrumbs a:hover{ color: var(--accent-ink); }
+.breadcrumbs [aria-current="page"]{ color: var(--ink); }
+.breadcrumbs + .page-head, .breadcrumbs + .hero{ padding-top: 32px; }
+
+/* ---------- PLAYER PROFILE ---------- */
+.player-head{ align-items: center; }
+.player-head .hero-tag{ margin: 0 0 20px; }
+.player-stats .stat .n{ font-size: clamp(1.7rem, 4vw, 2.6rem); overflow-wrap: anywhere; }
+.credit-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px){ .credit-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px){ .credit-grid{ grid-template-columns: 1fr; } }
 .section-title.tight{ margin-bottom: 16px; }
 .section-lede{ max-width: 56ch; margin: 0 0 32px; }
 
