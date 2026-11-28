@@ -11,10 +11,46 @@
     </label>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/roster/">Roster</a></li>
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/bullpen/">The Bullpen</a></li>
-        <li><a href="/venues/">Venues</a></li>
+        <li class="has-dropdown">
+          <a href="/roster/">Roster</a>
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="dd-roster" aria-label="Roster sections"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="dropdown" id="dd-roster">
+            <li><a href="/roster/#roster">Represented artists</a></li>
+            <li><a href="/roster/#promoted">Promoted artists</a></li>
+            <li><a href="/roster/#representation">Get represented</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/services/">Services</a>
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="dd-services" aria-label="Services sections"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="dropdown" id="dd-services">
+            <li><a href="/services/#brand-digital">Brand &amp; digital</a></li>
+            <li><a href="/services/#release-support">Release support</a></li>
+            <li><a href="/services/#booking">Booking &amp; representation</a></li>
+            <li><a href="/services/#the-bullpen">Session &amp; fill-in players</a></li>
+            <li><a href="/services/#industry-network">Industry network</a></li>
+            <li><a href="/web-design/">Web design</a></li>
+            <li><a href="/services/#how-we-get-paid">How we get paid</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/bullpen/">The Bullpen</a>
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="dd-bullpen" aria-label="The Bullpen sections"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="dropdown" id="dd-bullpen">
+            <li><a href="/bullpen/#players">Session &amp; fill-in players</a></li>
+            <li><a href="/bullpen/#studios">Studios</a></li>
+            <li><a href="/bullpen/#network">Industry network</a></li>
+            <li><a href="/bullpen/#join">Join the bullpen</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/venues/">Venues</a>
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="dd-venues" aria-label="Venues sections"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="dropdown" id="dd-venues">
+            <li><a href="/venues/#acts">The acts</a></li>
+            <li><a href="/venues/#how-booking-works">How booking works</a></li>
+          </ul>
+        </li>
         <li><a href="/about/">About</a></li>
         <li class="nav-mobile-only" data-auth-only><a href="/bookings/">Bookings</a></li>
         <li class="nav-mobile-only" data-auth-only data-admin-only><a href="/production-tracker/">Production Tracker</a></li>

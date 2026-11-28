@@ -76,6 +76,52 @@ loadPartial('footer-placeholder', '/partials/footer.html');
   });
 })();
 
+// ---------- Main nav dropdowns ----------
+// Chevron click/tap opens a section list (desktop also opens on hover via CSS).
+// One open at a time. Escape, outside click, or focus leaving closes it.
+(function () {
+  function closeAll(except) {
+    document.querySelectorAll('.has-dropdown.is-open').forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('is-open');
+      var b = li.querySelector('.dropdown-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.dropdown-toggle');
+    if (btn) {
+      var li = btn.closest('.has-dropdown');
+      var open = !li.classList.contains('is-open');
+      closeAll(li);
+      li.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    // A nav link was chosen: close menus (and the mobile menu) so same-page anchors land cleanly.
+    if (e.target.closest('header nav a')) {
+      closeAll();
+      var toggle = document.getElementById('nav-toggle');
+      if (toggle) toggle.checked = false;
+      return;
+    }
+    if (!e.target.closest('.has-dropdown')) closeAll();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.has-dropdown.is-open');
+    if (!open) return;
+    closeAll();
+    var b = open.querySelector('.dropdown-toggle');
+    if (b) b.focus();
+  });
+  document.addEventListener('focusin', function (e) {
+    var open = document.querySelector('.has-dropdown.is-open');
+    if (open && !open.contains(e.target)) closeAll();
+  });
+  window.matchMedia('(max-width: 960px)').addEventListener('change', function () { closeAll(); });
+})();
+
 // ---------- Fade in sections as they scroll into view ----------
 (function () {
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

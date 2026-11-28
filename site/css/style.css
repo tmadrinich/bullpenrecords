@@ -277,6 +277,73 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
 .member-menu-panel a[aria-current="page"]{ color: var(--chalk); }
 .nav-mobile-only{ display: none; }
 
+/* ---------- NAV DROPDOWNS ----------
+   The label links to the page; the chevron opens the section list.
+   Desktop opens on hover or chevron click. Mobile opens on chevron tap. */
+@media (min-width: 961px){
+  header nav{ align-self: stretch; display: flex; }
+  header nav > ul{ align-items: center; }
+  .has-dropdown{ position: relative; align-self: stretch; display: flex; align-items: center; gap: 6px; }
+}
+.dropdown-toggle{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--infield-dust);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.dropdown-toggle svg{
+  width: 10px;
+  height: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+.dropdown-toggle:focus-visible{ outline: 2px solid var(--rally-red); outline-offset: 2px; }
+.has-dropdown:hover > .dropdown-toggle,
+.dropdown-toggle[aria-expanded="true"]{ color: var(--chalk); }
+.dropdown-toggle[aria-expanded="true"] svg{ transform: rotate(180deg); }
+.dropdown{
+  display: none;
+  position: absolute;
+  top: calc(100% + 9px); /* .nav's bottom padding + header border, same as the member menu */
+  left: -20px;
+  z-index: 11;
+  min-width: 240px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--dugout-black);
+  border: 1px solid var(--baseline);
+  border-top: 2px solid var(--stitch-red);
+}
+/* Invisible bridge so the menu doesn't close while the pointer crosses the gap */
+.dropdown::before{ content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.has-dropdown.is-open > .dropdown{ display: block; }
+@media (hover: hover) and (min-width: 961px){
+  .has-dropdown:hover > .dropdown{ display: block; }
+  .has-dropdown:hover > .dropdown-toggle svg{ transform: rotate(180deg); }
+}
+header nav .dropdown li{ border-bottom: 1px solid var(--baseline); }
+header nav .dropdown li:last-child{ border-bottom: none; }
+header nav .dropdown li a{
+  display: block;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+  color: var(--infield-dust);
+}
+header nav .dropdown li a:hover,
+header nav .dropdown li a:focus-visible{ color: var(--chalk); background: var(--bench); }
+
 /* ---------- MOBILE NAV (hamburger) ---------- */
 .nav-toggle{ position: absolute; opacity: 0; pointer-events: none; }
 .nav-toggle-label{
@@ -324,6 +391,30 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
   header nav ul li{ border-bottom: 1px solid var(--baseline); }
   header nav ul li:last-child{ border-bottom: none; }
   header nav ul li a{ display: block; padding: 16px 4px; font-size: 0.95rem; }
+
+  /* Room for open section lists; scroll inside the menu if it runs long */
+  .nav-toggle:checked ~ nav{ max-height: calc(100vh - 97px); overflow-y: auto; }
+
+  /* Dropdowns become tap-to-expand rows */
+  .has-dropdown{ display: flex; flex-wrap: wrap; align-items: center; }
+  .has-dropdown > a{ flex: 1; }
+  .dropdown-toggle{ width: 44px; height: 44px; margin-right: -12px; }
+  .dropdown-toggle svg{ width: 12px; height: 7px; }
+  .dropdown{
+    position: static;
+    flex-basis: 100%;
+    min-width: 0;
+    padding: 0 0 8px 16px;
+    background: none;
+    border: 0;
+    border-left: 2px solid var(--stitch-red);
+    margin-bottom: 12px;
+  }
+  .dropdown::before{ display: none; }
+  header nav .dropdown li{ border-bottom: 0; }
+  header nav .dropdown li a{ padding: 10px 4px; font-size: 0.9rem; }
+  header nav .dropdown li a:hover,
+  header nav .dropdown li a:focus-visible{ background: none; }
 }
 
 /* ---------- BUTTONS ---------- */
