@@ -415,6 +415,21 @@ header nav .dropdown li a:focus-visible{ color: var(--chalk); background: var(--
   header nav .dropdown li a{ padding: 10px 4px; font-size: 0.9rem; }
   header nav .dropdown li a:hover,
   header nav .dropdown li a:focus-visible{ background: none; }
+
+  /* Signed-in links collapse under one "Members" row so the mobile menu stays short.
+     The whole row is the toggle (these pages have no landing page of their own). */
+  header nav .nav-members-toggle{
+    flex: 1;
+    width: auto;
+    height: auto;
+    margin-right: 0;
+    padding: 16px 4px;
+    justify-content: space-between;
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+  header nav .nav-members-toggle:hover{ color: var(--chalk); }
 }
 
 /* ---------- BUTTONS ---------- */

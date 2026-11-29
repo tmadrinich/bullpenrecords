@@ -52,13 +52,18 @@
           </ul>
         </li>
         <li><a href="/about/">About</a></li>
-        <li class="nav-mobile-only" data-auth-only><a href="/bookings/">Bookings</a></li>
-        <li class="nav-mobile-only" data-auth-only data-admin-only><a href="/production-tracker/">Production Tracker</a></li>
-        <li class="nav-mobile-only" data-auth-only data-admin-only><a href="/settlement/">Settlement</a></li>
-        <li class="nav-mobile-only" data-auth-only data-admin-only><a href="/team/">Team</a></li>
         <li class="nav-mobile-only"><a href="/contact/">Call the bullpen</a></li>
         <li class="nav-mobile-only" data-guest-only><a href="/login/">Log in</a></li>
-        <li class="nav-mobile-only" data-auth-only><a href="/login/?signout=1">Sign out</a></li>
+        <li class="nav-mobile-only has-dropdown nav-members" data-auth-only>
+          <button type="button" class="dropdown-toggle nav-members-toggle" aria-expanded="false" aria-controls="dd-members">Members<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="dropdown" id="dd-members">
+            <li><a href="/bookings/">Bookings</a></li>
+            <li data-admin-only><a href="/production-tracker/">Production Tracker</a></li>
+            <li data-admin-only><a href="/settlement/">Settlement</a></li>
+            <li data-admin-only><a href="/team/">Team</a></li>
+            <li><a href="/login/?signout=1">Sign out</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
     <div class="nav-actions">
