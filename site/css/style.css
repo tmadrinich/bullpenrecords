@@ -224,7 +224,7 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
 .nav-login:hover{ color: var(--chalk); }
 
 /* Signed-in links live in a desktop hamburger so they never crowd the centered logo.
-   Below 960px the whole .nav-actions row hides and the mobile menu carries these links. */
+   Below 1180px the whole .nav-actions row hides and the mobile menu carries these links. */
 .member-menu{ position: relative; align-self: stretch; display: flex; align-items: center; }
 .member-menu-btn{
   display: flex;
@@ -276,11 +276,13 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
 .member-menu-panel a:hover,
 .member-menu-panel a[aria-current="page"]{ color: var(--chalk); }
 .nav-mobile-only{ display: none; }
+/* Keep mobile-only items (e.g. the Members row) off the desktop nav, even when they're also dropdowns */
+@media (min-width: 1181px){ header nav li.nav-mobile-only{ display: none; } }
 
 /* ---------- NAV DROPDOWNS ----------
    The label links to the page; the chevron opens the section list.
    Desktop opens on hover or chevron click. Mobile opens on chevron tap. */
-@media (min-width: 961px){
+@media (min-width: 1181px){
   header nav{ align-self: stretch; display: flex; }
   header nav > ul{ align-items: center; }
   .has-dropdown{ position: relative; align-self: stretch; display: flex; align-items: center; gap: 6px; }
@@ -329,7 +331,7 @@ header nav ul li a[aria-current="page"]{ color: var(--chalk); }
 /* Invisible bridge so the menu doesn't close while the pointer crosses the gap */
 .dropdown::before{ content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .has-dropdown.is-open > .dropdown{ display: block; }
-@media (hover: hover) and (min-width: 961px){
+@media (hover: hover) and (min-width: 1181px){
   .has-dropdown:hover > .dropdown{ display: block; }
   .has-dropdown:hover > .dropdown-toggle svg{ transform: rotate(180deg); }
 }
@@ -368,7 +370,8 @@ header nav .dropdown li a:focus-visible{ color: var(--chalk); background: var(--
 .nav-toggle:checked ~ .nav-toggle-label span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
 .nav-toggle:focus-visible ~ .nav-toggle-label{ outline: 2px solid var(--rally-red); outline-offset: 6px; }
 
-@media (max-width: 960px){
+/* Collapse to the hamburger at 1180px: below that the full link row runs into the centered logo. */
+@media (max-width: 1180px){
   .nav{ display: flex; align-items: center; justify-content: space-between; }
   .brand{ order: 1; justify-content: flex-start; }
   .nav-toggle-label{ display: flex; order: 2; }

@@ -71,7 +71,7 @@ loadPartial('footer-placeholder', '/partials/footer.html');
     if (isOpen() && !e.target.closest('.member-menu')) setOpen(false);
   });
   // Close it if the window shrinks to the mobile menu while it's open.
-  window.matchMedia('(max-width: 960px)').addEventListener('change', function (mq) {
+  window.matchMedia('(max-width: 1180px)').addEventListener('change', function (mq) {
     if (mq.matches) setOpen(false);
   });
 })();
@@ -119,7 +119,7 @@ loadPartial('footer-placeholder', '/partials/footer.html');
     var open = document.querySelector('.has-dropdown.is-open');
     if (open && !open.contains(e.target)) closeAll();
   });
-  window.matchMedia('(max-width: 960px)').addEventListener('change', function () { closeAll(); });
+  window.matchMedia('(max-width: 1180px)').addEventListener('change', function () { closeAll(); });
 })();
 
 // ---------- Fade in sections as they scroll into view ----------
