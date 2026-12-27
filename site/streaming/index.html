@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-require-auth data-require-admin>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Streaming — Bullpen Records</title>
+<link rel="icon" type="image/svg+xml" href="/assets/brand/bullpen-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+<meta name="theme-color" content="#121212">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bullpen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=p8">
+<style>
+  /* Streaming-only styles. Colors, type, stats and tables come from /css/style.css (Bullpen Records brand guide). */
+  [hidden]{ display: none !important; }
+  .st-main{ padding: 56px 0 72px; }
+  .st-main .section-label{ color: var(--rally-red); }
+  .st-head{ display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 20px; }
+  .st-head h1{ font-size: clamp(2.6rem, 8vw, 4.2rem); }
+  .st-picks{ display: flex; flex-wrap: wrap; gap: 14px; }
+  .st-picks .field{ margin: 0; }
+  .st-dates{ color: var(--infield-dust); font-size: 0.92rem; max-width: 72ch; margin: 0 0 20px; }
+  .st-lead{ font-size: 1.15rem; max-width: 68ch; margin: 0 0 28px; border-left: 3px solid var(--stitch-red); padding-left: 18px; }
+  .st-main .stat-row{ margin-bottom: 20px; }
+  .st-chg{ font-size: 0.85rem; color: var(--infield-dust); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .st-chg b{ font-weight: 600; color: var(--chalk); }
+  .st-chg b.down, .table td.down{ color: var(--rally-red); }
+  .st-card{ background: var(--bench); border: 1px solid var(--baseline); padding: 22px; margin-bottom: 20px; min-width: 0; }
+  .st-card h2{ font-size: 1.75rem; margin-bottom: 8px; }
+  .st-note{ color: var(--infield-dust); font-size: 0.88rem; margin: 0 0 12px; max-width: 72ch; }
+  .st-two{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
+  @media (max-width: 860px){ .st-two{ grid-template-columns: minmax(0, 1fr); } }
+  .st-card .table th, .st-card .table td{ padding: 10px 12px 10px 0; }
+  .st-card .table th{ white-space: normal; vertical-align: bottom; }
+  .st-card .table th:last-child, .st-card .table td:last-child{ padding-right: 0; }
+  .st-card .table tbody tr:last-child td{ border-bottom: 0; }
+  .st-legend{ display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.85rem; color: var(--infield-dust); margin-bottom: 8px; }
+  .st-legend i{ display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--rally-red); }
+  .st-legend i.old{ background: var(--infield-dust); }
+  .st-chart{ position: relative; min-height: 250px; touch-action: pan-y; }
+  .st-chart svg{ display: block; }
+  .st-chart text{ fill: var(--infield-dust); font: 12px var(--font-body); font-variant-numeric: tabular-nums; }
+  .st-tip{ position: absolute; top: 0; pointer-events: none; background: var(--dugout-black); border: 1px solid var(--infield-dust); padding: 4px 10px; font-size: 0.85rem; white-space: nowrap; }
+  .st-moves{ margin: 0; padding-left: 22px; }
+  .st-moves li{ margin-bottom: 14px; } .st-moves li:last-child{ margin-bottom: 0; }
+  .st-moves li::marker{ color: var(--rally-red); font-weight: 600; }
+  .st-moves b{ font-weight: 600; }
+  @media (max-width: 480px){ .st-main{ padding: 40px 0 48px; } .st-card{ padding: 18px 16px; } }
+</style>
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main>
+  <div class="st-main">
+    <div class="wrap">
+      <div class="st-head">
+        <div>
+          <div class="section-label mono">STREAMING · STAFF ONLY</div>
+          <h1 id="st-title">Streaming</h1>
+        </div>
+        <div class="st-picks" id="st-picks" hidden>
+          <div class="field"><label for="st-artist">Artist</label><select id="st-artist"></select></div>
+          <div class="field"><label for="st-period">Period</label><select id="st-period"></select></div>
+        </div>
+      </div>
+      <div id="st-status" class="status-message" role="status">Loading…</div>
+      <div id="st-body"></div>
+    </div>
+  </div>
+  <div id="footer-placeholder"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/js/auth.js?v=p3"></script>
+<script src="/js/main.js?v=p4" defer></script>
+<script src="/js/streaming.js?v=p1" defer></script>
+
+</body>
+</html>
