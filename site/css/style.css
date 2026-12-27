@@ -1014,6 +1014,18 @@ footer{ padding: 72px 0 40px; }
 .credits .what{ color: var(--ink-soft); }
 @media (max-width: 560px){ .credits li{ grid-template-columns: 1fr; } }
 
+/* Roster cards: what Bullpen has done for the artist */
+.card-credits{ margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink); font-size: 0.9rem; }
+.card-credits-label{
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink-soft);
+}
+
 /* Card with no photo that sits alone */
 .solo-card{ max-width: 560px; }
 .card-sub{ font-size: 0.8rem; color: var(--ink-soft); margin: -8px 0 0; }
